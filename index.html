@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenInAgent</title>
+<meta name="claude:search" content="A one-page product site for OpenInAgent, a macOS Finder extension that opens the current folder in AI coding agents, AI editors, IDEs and terminals. It shows a drawn Finder window with an Open in menu, the three ways to use it, the supported tools and how to build it from source. Dark plum page with rose accents, like a developer tool landing page.">
+<meta name="description" content="OpenInAgent adds Open in Claude Code, Cursor, Zed, VS Code, Xcode and more to the macOS Finder. Open source under MIT. Coming soon; build it from source today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#22142a;--ink:#fff;--soft:#cdbfd8;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#3a2846;--win:#2b1d34;--win2:#241830}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(38px,5.4vw,64px);letter-spacing:-.02em}
+h2{font-weight:300;font-size:clamp(30px,3.8vw,46px);letter-spacing:-.015em}
+h3{font-weight:600;font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:5;background:rgba(26,15,31,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 18px "Inter Tight",Inter,sans-serif;margin-right:auto}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;font-size:16px;cursor:pointer}
+.btn.main{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin-top:20px;max-width:34em}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--soft);margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+/* Finder window drawing */
+.scene{position:relative;padding:8px 0 40px}
+.scene::before{content:"";position:absolute;inset:-10% -20% 0 10%;background:radial-gradient(closest-side,rgba(255,143,163,.22),transparent);z-index:0}
+.win{position:relative;z-index:1;background:var(--win);border:1px solid #4a3558;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(#34243f,#2d1f37);border-bottom:1px solid #4a3558}
+.dots{display:flex;gap:7px}.dots b{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots b:nth-child(2){background:#febc2e}.dots b:nth-child(3){background:#28c840}
+.path{font-size:13px;color:var(--soft);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{display:flex;align-items:center;gap:6px;font-size:13px;border:1px solid #5a4468;border-radius:7px;padding:4px 10px;background:#3b2a47;color:var(--ink);white-space:nowrap}
+.tb.on{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,143,163,.25)}
+.body{display:grid;grid-template-columns:140px minmax(0,1fr);min-height:330px}
+.side{background:var(--win2);border-right:1px solid #3d2b49;padding:14px 12px;font-size:13px;color:var(--soft)}
+.side p{padding:4px 8px;border-radius:6px}.side p.sel{background:#3b2a47;color:var(--ink)}
+.side small{display:block;color:var(--dusk);font-size:12px;margin:10px 8px 4px}
+.files{position:relative;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:18px 10px;align-content:start}
+.f{text-align:center;font-size:12px;color:var(--soft)}
+.f svg{width:58px;height:46px;display:block;margin:0 auto 6px}
+.f.pick span{background:#5b3a6c;color:#fff;border-radius:4px;padding:1px 6px}
+.menu{position:absolute;z-index:2;left:44%;top:56px;width:min(250px,58%);background:rgba(48,34,58,.97);border:1px solid #5d4670;border-radius:10px;padding:5px;box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:13px}
+.menu p{padding:5px 10px;border-radius:6px;color:#eee;display:flex;justify-content:space-between;gap:8px}
+.menu hr{border:0;border-top:1px solid #4f3b5e;margin:4px 6px}
+.menu p.hl{background:var(--rose);color:#1a0f1f;font-weight:600}
+.menu p em{font-style:normal;color:var(--dusk);font-size:12px}
+.menu p.hl em{color:#3a1d2a}
+.term{position:absolute;z-index:3;right:-10px;bottom:0;width:min(300px,62%);background:#0f0912;border:1px solid #3d2b49;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.55);font:12.5px/1.6 ui-monospace,Menlo,monospace;color:#e9dff0}
+.term .bar{padding:7px 10px;background:#1c1222;border-color:#3d2b49}
+.term .bar .dots b{width:9px;height:9px}
+.term pre{margin:0;padding:10px 12px;white-space:pre-wrap}
+.term .p{color:var(--rose)}.term .d{color:var(--dusk)}
+.note{font-size:13px;color:var(--dusk);margin-top:14px;text-align:center}
+/* sections */
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:44px}
+.head p{color:var(--soft);font-size:17px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.way{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px}
+.way .n{font:300 46px/1 "Inter Tight",sans-serif;color:var(--rose);margin-bottom:18px}
+.way p{color:var(--soft);margin-top:10px}
+.way kbd{font:13px ui-monospace,Menlo,monospace;background:#2e1f37;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.grp h3{font-size:17px;margin-bottom:6px}
+.grp .how{color:var(--dusk);font-size:14px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--soft)}
+.chip.d{border-color:var(--rose);color:var(--ink)}
+.legend{margin-top:30px;color:var(--soft);font-size:14px}
+.legend .chip{margin-right:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:0 22px 0 0;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--rose);color:#1a0f1f;font-weight:600;margin-bottom:16px;position:relative;z-index:1}
+.step::after{content:"";position:absolute;top:20px;left:40px;right:0;height:1px;background:var(--line)}
+.step:last-child::after{display:none}
+.step p{color:var(--soft);margin-top:8px;font-size:15px}
+.safe{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.safe div{border-top:1px solid var(--line);padding-top:16px}
+.safe p{color:var(--soft);font-size:15px;margin-top:6px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.build ul{padding-left:20px;color:var(--soft);margin:18px 0 0}
+.build li{margin-bottom:8px}
+.code{background:#0f0912;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.code .top{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.code .top button{min-height:40px;font-size:14px;padding:0 14px}
+.code pre{margin:0;padding:18px;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,monospace;color:#e9dff0}
+.code pre .c{color:var(--dusk)}
+.status{margin-top:24px;border:1px solid var(--rose);border-radius:14px;padding:18px 20px}
+.status p{color:var(--soft);font-size:15px;margin-top:4px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;color:var(--soft);font-size:14px}
+footer p{max-width:46em}
+@media(max-width:900px){
+ .hero,.head,.build{grid-template-columns:minmax(0,1fr)}
+ .ways,.safe{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 0}
+ .step:nth-child(2)::after{display:none}
+}
+@media(max-width:560px){
+ .links{display:none}
+ .body{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .menu{left:24%;width:72%}
+ .term{right:0;width:78%}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .step::after{display:none}
+ .tb .lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="18" rx="4" fill="#8f7aa8"/><path d="M1 8h9l2-3h13" stroke="#1a0f1f" stroke-width="1.5" fill="none"/><path d="M9 13l4 3-4 3" stroke="#ff8fa3" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 19h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>OpenInAgent</a>
+  <div class="links"><a href="#ways">How to use it</a><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#build">Build</a></div>
+  <a class="btn" href="https://github.com/openinagent/OpenInAgent">GitHub</a>
+ </div>
+</nav>
+
+<header class="band" id="top">
+ <div class="wrap hero">
+  <div>
+   <span class="pill"><i></i>Open source, MIT. Coming soon; build it from source today.</span>
+   <h1>Open any Finder folder in your coding agent.</h1>
+   <p class="lead">OpenInAgent adds “Open in Claude Code”, “Open in Cursor” and dozens more to the macOS Finder. Right-click a folder, or press one toolbar button, and your editor or terminal agent starts right there.</p>
+   <div class="cta"><a class="btn main" href="#build">Build from source</a><a class="btn" href="https://github.com/openinagent/OpenInAgent">View the code</a></div>
+  </div>
+  <div class="scene" aria-label="Drawing of a Finder window with the OpenInAgent right-click menu and a terminal running Claude Code">
+   <div class="win">
+    <div class="bar"><div class="dots"><b></b><b></b><b></b></div><span class="path">Developer › weather-app</span><span class="tb on">▸_ <span class="lbl">Open in Agent</span></span></div>
+    <div class="body">
+     <div class="side"><small>Favorites</small><p>Recents</p><p>Applications</p><p>Desktop</p><p class="sel">Developer</p><p>Downloads</p><small>Locations</small><p>iCloud Drive</p></div>
+     <div class="files" id="files"></div>
+    </div>
+   </div>
+   <div class="menu" role="presentation">
+    <p>Open</p><p>Get Info</p><hr>
+    <p class="hl">Open in Claude Code <em>agent</em></p>
+    <p>Open in Cursor <em>editor</em></p>
+    <p>Open in Codex CLI <em>agent</em></p>
+    <p>Open in Zed <em>editor</em></p>
+    <p>Open in Xcode <em>IDE</em></p>
+    <p>Open in Ghostty <em>terminal</em></p>
+   </div>
+   <div class="term"><div class="bar"><div class="dots"><b></b><b></b><b></b></div><span class="path">weather-app</span></div><pre><span class="p">~/Developer/weather-app</span> <span class="d">%</span> claude
+<span class="d">Claude Code is starting in this folder…</span></pre></div>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="ways">
+ <div class="wrap">
+  <div class="head"><h2>Three ways in, all from Finder.</h2><p>Use whichever fits your hands. Each one opens the folder you are looking at, or the folder of the file you selected.</p></div>
+  <div class="ways">
+   <div class="way"><div class="n">1</div><h3>Right-click</h3><p>Right-click a folder, a file or the empty window background and choose “Open in Cursor”, “Open in Claude Code” or any tool you switched on.</p></div>
+   <div class="way"><div class="n">2</div><h3>Toolbar menu</h3><p>Drag the OpenInAgent button into the Finder toolbar. One click shows your tools, a second click opens the folder.</p></div>
+   <div class="way"><div class="n">3</div><h3>One-click button</h3><p>A tiny “Open in Agent” app for the toolbar, in the spirit of cdto. Click to open your default tool, <kbd>⌥</kbd>-click for the full menu. It works even without the Finder extension.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tools">
+ <div class="wrap">
+  <div class="head"><h2>Your agents, editors and terminals.</h2><p>OpenInAgent looks for what you have installed and only shows those. Turn tools on, put them in your order, and add any other app or terminal command, like <code>claude --continue</code>.</p></div>
+  <div class="groups" id="groups"></div>
+  <p class="legend"><span class="chip d">Rose outline</span> on by default when installed. The rest are one switch away.</p>
+ </div>
+</section>
+
+<section class="band alt" id="how">
+ <div class="wrap">
+  <div class="head"><h2>Small, careful and native.</h2><p>A Finder Sync extension, a settings app and a one-click toolbar app, all in Swift. Nothing runs in the background when you are not clicking.</p></div>
+  <div class="steps">
+   <div class="step"><h3>You click</h3><p>In the right-click menu, the toolbar menu or the one-click button.</p></div>
+   <div class="step"><h3>It finds the folder</h3><p>The folder you are in, or the parent of the file you picked.</p></div>
+   <div class="step"><h3>It hands off</h3><p>The sandboxed extension passes the path to a small helper script as a plain argument.</p></div>
+   <div class="step"><h3>Your tool opens</h3><p>Editors open with <code>open -a</code>. Agents start in a new Terminal or iTerm2 window, already in the folder.</p></div>
+  </div>
+  <div class="safe">
+   <div><h3>Safe with odd folder names</h3><p>Paths are never pasted into shell or AppleScript code, so a folder named with quotes or <code>$(…)</code> is just a folder.</p></div>
+   <div><h3>Settings in one place</h3><p>Pick tools, order, the toolbar's default tool and which terminal runs your agents.</p></div>
+   <div><h3>Easy to extend</h3><p>Every built-in tool is one entry in a JSON file. Your own entries can override them.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="build">
+ <div class="wrap build">
+  <div>
+   <h2>Build it on your Mac.</h2>
+   <p class="lead" style="color:var(--soft);margin-top:18px">There is no download yet. You can build and run it from source with Xcode.</p>
+   <ul>
+    <li>macOS 13 or later and Xcode 15 or later</li>
+    <li>XcodeGen, from Homebrew</li>
+    <li>An Apple Team ID for signing. A free personal team works on your own Mac.</li>
+   </ul>
+   <div class="status"><h3>Status: early</h3><p>The code has not had its first real build yet, so expect a few small fixes in Xcode. Feedback and pull requests are welcome.</p></div>
+  </div>
+  <div class="code">
+   <div class="top"><span>Terminal</span><button class="btn" id="copy" type="button">Copy</button></div>
+<pre id="cmds"><span class="c"># get the tools and the code</span>
+brew install xcodegen
+git clone https://github.com/openinagent/OpenInAgent.git
+cd OpenInAgent
+
+<span class="c"># set your Team ID, then build, install and launch</span>
+DEVELOPMENT_TEAM=ABCDE12345 ./scripts/build.sh --install</pre>
+   <div class="top" style="border-top:1px solid var(--line);border-bottom:0"><span>Then turn on the Finder extension in System Settings › General › Login Items &amp; Extensions. The full steps are in the README.</span></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band alt">
+ <div class="wrap">
+  <p>OpenInAgent is open source under the MIT License. It builds on ideas from <a href="https://github.com/Ji4n1ng/OpenInTerminal">OpenInTerminal</a> and <a href="https://github.com/jbtule/cdto">cdto</a>, both MIT licensed. Tool names belong to their owners, and OpenInAgent is not affiliated with them.</p>
+  <p><a href="https://github.com/openinagent/OpenInAgent">Source on GitHub</a></p>
+ </div>
+</footer>
+
+<script>
+{
+ const folder='<svg viewBox="0 0 58 46" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h15l5 5h26a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#6aa9e6"/><path d="M2 15h54v25a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#8cc2f2"/></svg>';
+ const file='<svg viewBox="0 0 58 46" aria-hidden="true"><path d="M17 2h17l9 9v31a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#efe9f3"/><path d="M34 2v9h9" fill="#cfc3d8"/></svg>';
+ const items=[['Sources',1],['Tests',1],['Assets',1],['docs',1],['README.md',0],['Package.swift',0]];
+ document.getElementById('files').innerHTML=items.map(([n,d],i)=>`<div class="f${i==0?' pick':''}">${d?folder:file}<span>${n}</span></div>`).join('');
+ const groups=[
+  ['AI editors','Open the folder or the selected files.',[['Cursor',1],['Windsurf',1],['Zed',1],['Antigravity',1],['Kiro',1],['Trae',1]]],
+  ['AI agents in the terminal','Start in a new Terminal or iTerm2 window, in the folder.',[['Claude Code',1],['Codex CLI',1],['Gemini CLI'],['opencode'],['Aider']]],
+  ['Editors','Open the folder or the selected files.',[['Visual Studio Code',1],['VS Code Insiders'],['VSCodium'],['Sublime Text'],['Nova'],['BBEdit']]],
+  ['IDEs','Xcode and the JetBrains family, including Toolbox installs.',[['Xcode',1],['IntelliJ IDEA'],['PyCharm'],['WebStorm'],['GoLand'],['CLion'],['Rider'],['RustRover'],['PhpStorm'],['RubyMine'],['Android Studio']]],
+  ['Terminals','Open a new window in the folder.',[['Terminal',1],['iTerm2',1],['Ghostty',1],['Warp'],['WezTerm'],['kitty'],['Alacritty']]],
+  ['Git clients and AI apps','Git apps open the repository. The Claude and Codex desktop apps are experimental.',[['GitHub Desktop'],['Fork'],['Tower'],['GitKraken'],['Claude'],['Codex']]]
+ ];
+ document.getElementById('groups').innerHTML=groups.map(([h,how,t])=>`<div class="grp"><h3>${h}</h3><p class="how">${how}</p><div class="chips">${t.map(([n,d])=>`<span class="chip${d?' d':''}">${n}</span>`).join('')}</div></div>`).join('');
+ const b=document.getElementById('copy');
+ b.addEventListener('click',async()=>{
+  const txt=[...document.getElementById('cmds').textContent.split('\n')].filter(l=>l&&!l.startsWith('#')).join('\n');
+  try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+  setTimeout(()=>b.textContent='Copy',2000);
+ });
+}
+</script>
+</body>
+</html>
