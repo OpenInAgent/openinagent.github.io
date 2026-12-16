@@ -175,7 +175,7 @@ footer p{max-width:46em}
 
 <section class="band" id="tools">
  <div class="wrap">
-  <div class="head"><h2>Your agents, editors and terminals.</h2><p>89 tools are built in, and OpenInAgent only shows the ones you have installed. Turn tools on, put them in your order, and add any other app or terminal command, like <code>claude --continue</code>.</p></div>
+  <div class="head"><h2>Your agents, editors and terminals.</h2><p>76 tools are built in, and OpenInAgent only shows the ones you have installed. Turn tools on, put them in your order, and add any other app or terminal command, like <code>claude --continue</code>.</p></div>
   <div class="groups" id="groups"></div>
   <p class="legend"><span class="chip d">Rose outline</span> on by default when installed. The rest are one switch away.</p>
  </div>
@@ -238,13 +238,13 @@ DEVELOPMENT_TEAM=ABCDE12345 ./scripts/build.sh --install</pre>
  const items=[['Sources',1],['Tests',1],['Assets',1],['docs',1],['README.md',0],['Package.swift',0]];
  document.getElementById('files').innerHTML=items.map(([n,d],i)=>`<div class="f${i==0?' pick':''}">${d?folder:file}<span>${n}</span></div>`).join('');
  const groups=[
-  ['AI editors','Open the folder or the selected files.',[['Cursor',1],['Windsurf',1],['Zed',1],['Antigravity',1],['Kiro',1],['Trae',1],['Trae CN'],['Qoder'],['CodeBuddy'],['Void'],['JetBrains Air'],['Delta']]],
+  ['AI editors','Open the folder or the selected files.',[['Cursor',1],['Windsurf',1],['Zed',1],['Antigravity',1],['Kiro',1],['Trae',1],['Trae CN'],['Qoder'],['CodeBuddy'],['Void']]],
   ['AI agents in the terminal','Start in a new Terminal or iTerm2 window, in the folder. Shown only when the command is installed.',[['Claude Code',1],['Codex CLI',1],['Gemini CLI'],['opencode'],['Aider'],['GitHub Copilot CLI'],['Cursor CLI'],['Amp'],['Kiro CLI'],['Droid'],['Qwen Code'],['Goose'],['Crush'],['Cline CLI'],['Mistral Vibe'],['Grok Build CLI'],['Antigravity CLI'],['Junie'],['Devin CLI'],['Warp Agent CLI'],['Continue CLI'],['Auggie'],['Kimi Code CLI'],['Kilo CLI']]],
-  ['AI desktop apps','Experimental: the app may only come to the front.',[['Claude'],['Codex'],['Amp app'],['Cline app'],['OpenCode Desktop'],['Factory'],['Goose Desktop'],['Mistral Vibe app']]],
-  ['Editors','Open the folder or the selected files.',[['Visual Studio Code',1],['VS Code Insiders'],['VSCodium'],['Sublime Text'],['Nova'],['BBEdit'],['MacVim'],['Emacs'],['TextMate'],['CotEditor'],['Neovide'],['VimR'],['Lapce'],['Pulsar']]],
-  ['IDEs','Xcode, the JetBrains family (including Toolbox installs) and more.',[['Xcode',1],['IntelliJ IDEA'],['PyCharm'],['WebStorm'],['GoLand'],['CLion'],['Rider'],['RustRover'],['PhpStorm'],['RubyMine'],['Android Studio'],['DataGrip'],['RStudio'],['Positron']]],
+  ['AI desktop apps','Starts a new Codex chat in the folder.',[['Codex']]],
+  ['Editors','Open the folder or the selected files.',[['Visual Studio Code',1],['VS Code Insiders'],['VSCodium'],['Sublime Text'],['Nova'],['BBEdit'],['MacVim'],['Emacs'],['TextMate'],['CotEditor'],['Neovide'],['VimR']]],
+  ['IDEs','Xcode, the JetBrains family (including Toolbox installs) and more.',[['Xcode',1],['IntelliJ IDEA'],['PyCharm'],['WebStorm'],['GoLand'],['CLion'],['Rider'],['RustRover'],['PhpStorm'],['RubyMine'],['Android Studio'],['DataGrip'],['Positron']]],
   ['Terminals','Open a new window in the folder.',[['Terminal',1],['iTerm2',1],['Ghostty',1],['Warp'],['WezTerm'],['kitty'],['Alacritty'],['Tabby'],['Rio'],['cmux'],['Kaku']]],
-  ['Git clients','Open the repository.',[['GitHub Desktop'],['Fork'],['Tower'],['Sublime Merge'],['Sourcetree'],['GitKraken']]]
+  ['Git clients','Open the repository.',[['GitHub Desktop'],['Fork'],['Tower'],['Sourcetree'],['GitKraken']]]
  ];
  document.getElementById('groups').innerHTML=groups.map(([h,how,t])=>`<div class="grp"><h3>${h}</h3><p class="how">${how}</p><div class="chips">${t.map(([n,d])=>`<span class="chip${d?' d':''}">${n}</span>`).join('')}</div></div>`).join('');
  const b=document.getElementById('copy');
