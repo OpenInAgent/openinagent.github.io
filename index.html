@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenInAgent</title>
-<meta name="claude:search" content="A one-page product site for OpenInAgent, a macOS Finder extension that opens the current folder in AI coding agents, AI editors, IDEs and terminals. It shows a drawn Finder window with an Open in menu, the three ways to use it, the supported tools and how to build it from source. Dark plum page with rose accents, like a developer tool landing page.">
-<meta name="description" content="OpenInAgent adds Open in Claude Code, Cursor, Zed, VS Code, Xcode and more to the macOS Finder. Open source under MIT. Coming soon; build it from source today.">
+<meta name="claude:search" content="A one-page product site for OpenInAgent, a macOS Finder extension that opens the current folder in AI coding agents, AI editors, IDEs and terminals. It shows a drawn Finder window with an Open in menu, the three ways to use it, the supported tools and how to download or build it. Dark plum page with rose accents, like a developer tool landing page.">
+<meta name="description" content="OpenInAgent adds Open in Claude Code, Cursor, Zed, VS Code, Xcode and more to the macOS Finder. Open source under MIT. Version 0.1.0 is out as a test build for macOS 13 and later.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -126,7 +126,7 @@ footer p{max-width:46em}
 <nav>
  <div class="wrap">
   <a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="28" aria-hidden="true"><span>OpenInAgent</span></a>
-  <div class="links"><a href="#ways">How to use it</a><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#build">Build</a></div>
+  <div class="links"><a href="#ways">How to use it</a><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#build">Download</a></div>
   <a class="btn" href="https://github.com/openinagent/OpenInAgent">GitHub</a>
  </div>
 </nav>
@@ -134,10 +134,10 @@ footer p{max-width:46em}
 <header class="band" id="top">
  <div class="wrap hero">
   <div>
-   <span class="pill"><i></i>Open source, MIT. Coming soon; build it from source today.</span>
+   <span class="pill"><i></i>Open source, MIT. Version 0.1.0 test build is out.</span>
    <h1>Open any Finder folder in your coding agent.</h1>
    <p class="lead">OpenInAgent adds “Open in Claude Code”, “Open in Cursor” and dozens more to the macOS Finder. Right-click a folder, or press one toolbar button, and your editor or terminal agent starts right there.</p>
-   <div class="cta"><a class="btn main" href="#build">Build from source</a><a class="btn" href="https://github.com/openinagent/OpenInAgent">View the code</a></div>
+   <div class="cta"><a class="btn main" href="https://github.com/OpenInAgent/OpenInAgent/releases/download/v0.1.0/OpenInAgent-0.1.0.pkg">Download 0.1.0</a><a class="btn" href="#build">Install notes</a></div>
   </div>
   <div class="scene" aria-label="Drawing of a Finder window with the OpenInAgent right-click menu and a terminal running Claude Code">
    <div class="win">
@@ -201,14 +201,21 @@ footer p{max-width:46em}
 <section class="band" id="build">
  <div class="wrap build">
   <div>
-   <h2>Build it on your Mac.</h2>
-   <p class="lead" style="color:var(--soft);margin-top:18px">There is no download yet. You can build and run it from source with Xcode.</p>
+   <h2>Download or build it.</h2>
+   <p class="lead" style="color:var(--soft);margin-top:18px">Version 0.1.0 is a pre-release test build for macOS 13 and later.</p>
+   <div class="cta"><a class="btn main" href="https://github.com/OpenInAgent/OpenInAgent/releases/download/v0.1.0/OpenInAgent-0.1.0.pkg">Download OpenInAgent-0.1.0.pkg</a><a class="btn" href="https://github.com/OpenInAgent/OpenInAgent/releases/tag/v0.1.0">Release notes and checksum</a></div>
+   <ul>
+    <li>It isn't signed with an Apple Developer ID yet, so macOS blocks the installer at first. On macOS 15 and later, open it, click Done, then click Open Anyway in System Settings › Privacy &amp; Security. On macOS 13 and 14, Control-click the package and choose Open.</li>
+    <li>After installing, open OpenInAgent once and turn on its Finder extension.</li>
+    <li>In this build, choices you make in the app don't reach the Finder menu yet. The menu shows the built-in defaults.</li>
+   </ul>
+   <p class="lead" style="color:var(--soft);margin-top:18px">To build it yourself from source you need:</p>
    <ul>
     <li>macOS 13 or later and Xcode 15 or later</li>
     <li>XcodeGen, from Homebrew</li>
     <li>An Apple Team ID for signing. A free personal team works on your own Mac.</li>
    </ul>
-   <div class="status"><h3>Status: early</h3><p>The code has not had its first real build yet, so expect a few small fixes in Xcode. Feedback and pull requests are welcome.</p></div>
+   <div class="status"><h3>Status: early</h3><p>Version 0.1.0 builds and passes its tests on GitHub. A few of its tools have been tried on a real Mac, most not yet. Feedback and pull requests are welcome.</p></div>
   </div>
   <div class="code">
    <div class="top"><span>Terminal</span><button class="btn" id="copy" type="button">Copy</button></div>
